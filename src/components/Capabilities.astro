@@ -1,0 +1,215 @@
+---
+interface StackGroup {
+  id: string;
+  filterGroup: "web" | "data" | "infra" | "foundation";
+  title: string;
+  summary: string;
+  icon: "code" | "layers" | "cpu" | "database" | "cloud" | "compass";
+  items: string[];
+}
+
+const stackGroups: StackGroup[] = [
+  {
+    id: "languages",
+    filterGroup: "web",
+    title: "Languages & Core Web",
+    summary: "Bahasa utama untuk frontend, backend, dan pemrosesan data.",
+    icon: "code",
+    items: ["Python", "PHP", "JavaScript", "TypeScript", "Java", "SQL", "HTML", "CSS"],
+  },
+  {
+    id: "frontend",
+    filterGroup: "web",
+    title: "Frontend & UI",
+    summary: "Antarmuka responsif, cepat, dan mudah dirawat.",
+    icon: "layers",
+    items: ["React", "Next.js", "Astro", "Tailwind CSS", "Bootstrap", "jQuery", "Zustand"],
+  },
+  {
+    id: "backend",
+    filterGroup: "web",
+    title: "Backend & API",
+    summary: "Layanan REST API, autentikasi, dan logika bisnis server.",
+    icon: "layers",
+    items: ["Node.js", "Express", "Hono", "Bun", "CodeIgniter", "Django", "Spring Boot", "AJAX", "JSON"],
+  },
+  {
+    id: "ml-data",
+    filterGroup: "data",
+    title: "Machine Learning & Data",
+    summary: "Eksplorasi data, uji statistik, dasbor analitik, dan model prediktif.",
+    icon: "cpu",
+    items: ["TensorFlow", "PyTorch", "Scikit-learn", "OpenAI API", "Pandas", "Plotly", "Matplotlib", "Streamlit"],
+  },
+  {
+    id: "database",
+    filterGroup: "infra",
+    title: "Databases & ORM",
+    summary: "Perancangan skema, migrasi, dan kueri data relasional maupun dokumen.",
+    icon: "database",
+    items: ["PostgreSQL", "MySQL", "MongoDB", "Prisma"],
+  },
+  {
+    id: "devops",
+    filterGroup: "infra",
+    title: "DevOps, Cloud & Tooling",
+    summary: "Kontainerisasi, otomatisasi rilis, dan kolaborasi tim.",
+    icon: "cloud",
+    items: ["Docker", "Git", "GitLab", "CI/CD", "AWS", "Vercel", "Google Cloud", "Postman", "Figma", "Maven"],
+  },
+  {
+    id: "fundamentals",
+    filterGroup: "foundation",
+    title: "CS Fundamentals",
+    summary: "Dasar rekayasa perangkat lunak untuk sistem yang stabil.",
+    icon: "compass",
+    items: ["Struktur Data", "Database Management", "Data Visualization", "System Analysis"],
+  },
+  {
+    id: "collaboration",
+    filterGroup: "foundation",
+    title: "Working Style",
+    summary: "Cara berkolaborasi bersama tim teknik maupun non-teknis.",
+    icon: "compass",
+    items: [
+      "Problem Solving",
+      "Communication",
+      "Teamwork",
+      "Time Management",
+      "Leadership",
+      "Critical Thinking",
+      "Research",
+      "Self-Learning",
+      "Adaptability",
+      "Mentoring",
+    ],
+  },
+];
+
+const filters = [
+  { id: "all", key: "stack.filterAll", label: "Semua" },
+  { id: "web", key: "stack.filterWeb", label: "Web & Backend" },
+  { id: "data", key: "stack.filterData", label: "Data & ML" },
+  { id: "infra", key: "stack.filterInfra", label: "Database & DevOps" },
+  { id: "foundation", key: "stack.filterFoundation", label: "Fondasi & Cara Kerja" },
+];
+---
+
+<section id="stack" class="py-14 sm:py-20 lg:py-28">
+  <div class="mx-auto max-w-6xl px-4 sm:px-8">
+    <!-- Left-aligned Hairline Header (matching reference WHAT'S INCLUDED —————) -->
+    <div class="section-rule-right mb-4" data-animate>
+      <h2
+        data-i18n="stack.heading"
+        class="m-0 min-w-0 font-display text-[clamp(1.5rem,5vw,2.75rem)] font-medium tracking-[0.02em] text-studio-ink"
+      >
+        Kemampuan & Tech Stack
+      </h2>
+    </div>
+
+    <div class="mb-8 flex flex-col justify-between gap-5 sm:mb-10 sm:gap-6 lg:flex-row lg:items-end" data-animate>
+      <p
+        data-i18n="stack.subtitle"
+        class="m-0 max-w-[58ch] text-sm leading-relaxed text-studio-muted sm:text-base"
+      >
+        Bahasa pemrograman, framework, basis data, machine learning, dan perangkat yang saya gunakan di proyek nyata.
+      </p>
+
+      <!-- Interactive Category Filter Tabs -->
+      <div class="flex flex-wrap gap-2" role="group" aria-label="Filter tech stack">
+        {
+          filters.map((f, idx) => (
+            <button
+              type="button"
+              data-stack-filter={f.id}
+              data-active={idx === 0 ? "true" : "false"}
+              aria-pressed={idx === 0 ? "true" : "false"}
+              data-i18n={f.key}
+              class="btn-press min-h-11 cursor-pointer rounded-full border border-studio-border bg-studio-elevated px-3.5 text-xs font-medium text-studio-muted hover:border-studio-border-strong hover:text-studio-ink data-[active=true]:border-studio-accent data-[active=true]:bg-studio-accent data-[active=true]:text-studio-accent-ink sm:px-4"
+            >
+              {f.label}
+            </button>
+          ))
+        }
+      </div>
+    </div>
+
+    <!-- 3-step responsive grid: 1-col phone -> 2-col tablet -> 3-col small laptop -> 4-col wide desktop -->
+    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+      {
+        stackGroups.map((group, idx) => (
+          <article
+            data-stack-card
+            data-stack-group={group.filterGroup}
+            data-chibi-hint="guide.hoverStack"
+            data-chibi-pose="code"
+            data-animate
+            style={`--delay: ${Math.min(idx * 45, 220)}ms;`}
+            class="flex flex-col justify-between rounded-2xl border border-studio-border bg-studio-elevated p-5 transition-colors duration-200 hover:border-studio-border-strong"
+          >
+            <div>
+              <div class="mb-3.5 flex items-center gap-2.5">
+                <span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-studio-border bg-studio-inset text-studio-accent">
+                  {group.icon === "code" && (
+                    <svg aria-hidden="true" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="16 18 22 12 16 6" />
+                      <polyline points="8 6 2 12 8 18" />
+                    </svg>
+                  )}
+                  {group.icon === "layers" && (
+                    <svg aria-hidden="true" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <polygon points="12 2 2 7 12 12 22 7 12 2" />
+                      <polyline points="2 17 12 22 22 17" />
+                      <polyline points="2 12 12 17 22 12" />
+                    </svg>
+                  )}
+                  {group.icon === "cpu" && (
+                    <svg aria-hidden="true" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <rect width="16" height="16" x="4" y="4" rx="2" />
+                      <rect width="6" height="6" x="9" y="9" rx="1" />
+                      <path d="M15 2v2" /><path d="M15 20v2" /><path d="M2 15h2" /><path d="M2 9h2" />
+                      <path d="M20 15h2" /><path d="M20 9h2" /><path d="M9 2v2" /><path d="M9 20v2" />
+                    </svg>
+                  )}
+                  {group.icon === "database" && (
+                    <svg aria-hidden="true" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <ellipse cx="12" cy="5" rx="9" ry="3" />
+                      <path d="M3 5v14a9 3 0 0 0 18 0V5" />
+                      <path d="M3 12a9 3 0 0 0 18 0" />
+                    </svg>
+                  )}
+                  {group.icon === "cloud" && (
+                    <svg aria-hidden="true" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z" />
+                    </svg>
+                  )}
+                  {group.icon === "compass" && (
+                    <svg aria-hidden="true" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="12" cy="12" r="10" />
+                      <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" />
+                    </svg>
+                  )}
+                </span>
+                <h3 data-i18n={`stack.${group.id}.title`} class="m-0 text-sm font-semibold text-studio-ink">
+                  {group.title}
+                </h3>
+              </div>
+
+              <p data-i18n={`stack.${group.id}.summary`} class="mb-4 text-xs leading-relaxed text-studio-muted">
+                {group.summary}
+              </p>
+            </div>
+
+            <div class="flex flex-wrap gap-1.5 border-t border-studio-border pt-3.5">
+              {group.items.map((item) => (
+                <span class="rounded-md border border-studio-border bg-studio-inset px-2.5 py-1 text-xs text-studio-ink/90">
+                  {item}
+                </span>
+              ))}
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>

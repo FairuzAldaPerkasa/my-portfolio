@@ -1,0 +1,118 @@
+---
+import fs from "node:fs";
+import path from "node:path";
+import { Image, getImage } from "astro:assets";
+import waveImg from "../assets/chibi/wave.png";
+import thinkImg from "../assets/chibi/think.png";
+import codeImg from "../assets/chibi/code.png";
+import ideaImg from "../assets/chibi/idea.png";
+import coffeeImg from "../assets/chibi/coffee.png";
+import peaceImg from "../assets/chibi/peace.png";
+import cheerImg from "../assets/chibi/cheer.png";
+import rocketImg from "../assets/chibi/rocket.png";
+
+export type ChibiPose =
+  | "wave"
+  | "think"
+  | "code"
+  | "idea"
+  | "coffee"
+  | "peace"
+  | "cheer"
+  | "rocket";
+
+interface Props {
+  pose?: ChibiPose;
+  size?: "sm" | "md" | "lg";
+  class?: string;
+  eager?: boolean;
+  liveFollow?: boolean;
+}
+
+const {
+  pose = "wave",
+  size = "md",
+  class: className = "",
+  eager = false,
+  liveFollow = false,
+} = Astro.props;
+
+const sizeClasses: Record<"sm" | "md" | "lg", string> = {
+  sm: "w-20 h-20 sm:w-24 sm:h-24",
+  md: "w-44 h-44 sm:w-52 sm:h-52",
+  lg: "w-64 h-64 sm:w-80 sm:h-80",
+};
+
+const rawPoses: Record<ChibiPose, ImageMetadata> = {
+  wave: waveImg,
+  think: thinkImg,
+  code: codeImg,
+  idea: ideaImg,
+  coffee: coffeeImg,
+  peace: peaceImg,
+  cheer: cheerImg,
+  rocket: rocketImg,
+};
+
+// Optimize all 8 transparent chibi textures to lightweight WebP for silky 60fps GPU cross-morphing
+const poseUrls: Record<string, string> = {};
+for (const [id, img] of Object.entries(rawPoses)) {
+  const opt = await getImage({ src: img, width: 512, height: 512, format: "webp" });
+  poseUrls[id] = opt.src;
+}
+
+const baseUrl = import.meta.env.BASE_URL;
+const cleanBase = baseUrl.endsWith("/") ? baseUrl : `${baseUrl}/`;
+
+// Build-time check for optional user-supplied transparent video (zero 404 network probes!)
+const videoDir = path.join(process.cwd(), "public", "video");
+const customVideoSrc = fs.existsSync(path.join(videoDir, "chibi.webm"))
+  ? `${cleanBase}video/chibi.webm`
+  : fs.existsSync(path.join(videoDir, "chibi.mp4"))
+    ? `${cleanBase}video/chibi.mp4`
+    : "";
+---
+
+<div
+  data-chibi-sprite
+  data-pose={pose}
+  data-chibi-follow={liveFollow ? "true" : "false"}
+  data-chibi-poses={JSON.stringify(poseUrls)}
+  data-video-src={customVideoSrc}
+  class={`chibi-sprite-stage relative select-none ${sizeClasses[size]} ${className}`}
+>
+  <!-- Optional custom transparent video player (auto-activates if public/video/chibi.webm or .mp4 exists) -->
+  <video
+    data-chibi-video
+    autoplay
+    loop
+    muted
+    playsinline
+    aria-hidden="true"
+    class="pointer-events-none absolute inset-0 hidden h-full w-full object-contain"
+  ></video>
+
+  <!-- Live2D 60fps Dual-Texture WebGL Morph Canvas -->
+  <canvas
+    data-chibi-webgl
+    aria-hidden="true"
+    class="pointer-events-none absolute inset-0 hidden h-full w-full"
+  ></canvas>
+
+  <!-- 60fps Interactive FX Overlay (sparkles, mood icons, poke burst) -->
+  <canvas
+    data-chibi-fx
+    aria-hidden="true"
+    class="pointer-events-none absolute inset-0 hidden h-full w-full"
+  ></canvas>
+
+  <!-- Crisp static fallback for SSR, reduced-motion, or non-WebGL browsers -->
+  <Image
+    src={rawPoses[pose] ?? waveImg}
+    alt="Karakter animasi Fairuz Alda Perkasa"
+    data-chibi-fallback
+    class="pointer-events-none absolute inset-0 h-full w-full object-contain"
+    loading={eager ? "eager" : "lazy"}
+    decoding="async"
+  />
+</div>

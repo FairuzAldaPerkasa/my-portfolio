@@ -1,462 +1,189 @@
 ---
-const links = ["About", "Skills", "Projects", "Experience", "Contact"];
----
-<div id="scroll-progress-container">
-  <div id="scroll-progress"></div>
-</div>
+import { LANGUAGES } from "../data/i18n";
+import BrandLogo from "./BrandLogo.astro";
 
-<nav class="site-nav">
-  <div class="nav-inner">
-    <a href="#home" class="nav-logo mono">
-      <span class="shine-text">My</span><span class="logo-dot">.</span>Portfolio
+const navLinks = [
+  { href: "#about", key: "nav.about", fallback: "Tentang", index: "01" },
+  { href: "#projects", key: "nav.projects", fallback: "Proyek", index: "02" },
+  { href: "#stack", key: "nav.stack", fallback: "Tech Stack", index: "03" },
+  { href: "#credentials", key: "nav.credentials", fallback: "Sertifikat", index: "04" },
+  { href: "#contact", key: "nav.contact", fallback: "Kontak", index: "05" },
+];
+---
+
+<header
+  data-site-header
+  class="fixed inset-x-0 top-0 z-50 border-b border-transparent transition-[background-color,border-color] duration-200 [&.is-scrolled]:border-studio-border [&.is-scrolled]:bg-[var(--surface-overlay)] [&.is-scrolled]:backdrop-blur-md"
+>
+  <div class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-2 px-4 sm:h-18 sm:gap-4 sm:px-8">
+    <!-- Adaptive Brand Monogram -->
+    <a
+      href="#home"
+      class="inline-flex min-h-11 min-w-0 items-center gap-2 text-sm font-semibold text-studio-ink no-underline transition-opacity duration-150 hover:opacity-85 sm:gap-2.5"
+    >
+      <BrandLogo size={32} class="shrink-0" />
+      <span class="truncate font-semibold tracking-tight max-[379px]:hidden">Fairuz Alda</span>
     </a>
 
-    <ul class="nav-links">
-      {links.map(link => (
-        <li>
-          <a href={`#${link.toLowerCase()}`} data-nav-link>
-            <span class="link-text">{link}</span>
-          </a>
-        </li>
-      ))}
-    </ul>
+    <!-- Clean 5-link inline navigation on desktop -->
+    <nav aria-label="Primary navigation" class="hidden lg:block">
+      <ul class="m-0 flex list-none items-center gap-1 p-0">
+        {
+          navLinks.map((link) => (
+            <li>
+              <a
+                href={link.href}
+                data-i18n={link.key}
+                class="inline-flex min-h-10 items-center rounded-full px-3.5 text-sm font-medium text-studio-muted no-underline transition-colors duration-150 hover:bg-studio-elevated/70 hover:text-studio-ink"
+              >
+                {link.fallback}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
 
-    <div class="nav-actions">
-      <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode">
-        <svg id="icon-sun" class="theme-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
-        <svg id="icon-moon" class="theme-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+    <div class="flex shrink-0 items-center gap-1.5 sm:gap-2">
+      <!-- 6-Language Switcher -->
+      <div class="relative flex items-center">
+        <label for="lang-select-desktop" class="sr-only" data-i18n="nav.langSelect">
+          Pilih bahasa
+        </label>
+        <select
+          id="lang-select-desktop"
+          data-lang-select
+          data-i18n-aria="nav.langSelect"
+          aria-label="Pilih bahasa"
+          class="h-11 max-w-[7.5rem] cursor-pointer appearance-none truncate rounded-md border border-studio-border bg-studio-elevated pr-7 pl-2.5 text-xs font-medium text-studio-ink transition-colors duration-150 hover:border-studio-border-strong sm:max-w-none sm:pl-3"
+        >
+          {
+            LANGUAGES.map((lang) => (
+              <option value={lang.code} class="bg-studio-elevated text-studio-ink">
+                {lang.label} · {lang.native}
+              </option>
+            ))
+          }
+        </select>
+        <svg
+          aria-hidden="true"
+          class="pointer-events-none absolute right-2 h-3.5 w-3.5 text-studio-muted"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="m6 9 6 6 6-6" />
+        </svg>
+      </div>
+
+      <!-- Theme Toggle -->
+      <button
+        type="button"
+        data-theme-toggle
+        data-i18n-aria="nav.themeToggle"
+        aria-label="Ganti tema terang/gelap"
+        aria-pressed="false"
+        class="btn-press inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-md border border-studio-border bg-studio-elevated text-studio-ink hover:border-studio-border-strong"
+      >
+        <svg
+          data-icon-sun
+          aria-hidden="true"
+          class="h-4 w-4"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v2" /><path d="M12 20v2" />
+          <path d="m4.93 4.93 1.41 1.41" /><path d="m17.66 17.66 1.41 1.41" />
+          <path d="M2 12h2" /><path d="M20 12h2" />
+          <path d="m6.34 17.66-1.41 1.41" /><path d="m19.07 4.93-1.41 1.41" />
+        </svg>
+        <svg
+          data-icon-moon
+          aria-hidden="true"
+          class="hidden h-4 w-4"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+        </svg>
       </button>
-      
-      <button id="menu-toggle" class="menu-toggle" aria-label="Toggle menu" aria-expanded="false">
-        <span></span><span></span><span></span>
+
+      <!-- Fullscreen Menu Toggle (mobile & tablet — desktop uses inline nav) -->
+      <button
+        id="fullscreen-menu-toggle"
+        type="button"
+        data-i18n-aria="nav.menuOpen"
+        aria-label="Buka menu navigasi"
+        aria-expanded="false"
+        aria-controls="fullscreen-nav-overlay"
+        class="btn-press group relative z-[70] inline-flex h-11 w-11 cursor-pointer flex-col items-center justify-center gap-1.5 rounded-md bg-studio-accent text-studio-accent-ink transition-transform duration-300 ease-[cubic-bezier(0.7,0,0.3,1)] hover:rotate-90 lg:hidden [&[aria-expanded=true]]:rotate-0 [&[aria-expanded=true]]:bg-studio-ink [&[aria-expanded=true]]:text-studio-bg"
+      >
+        <span class="block h-[2px] w-5 bg-current transition-transform duration-300 group-[[aria-expanded=true]]:translate-y-[4px] group-[[aria-expanded=true]]:rotate-45"></span>
+        <span class="block h-[2px] w-5 bg-current transition-transform duration-300 group-[[aria-expanded=true]]:-translate-y-[4px] group-[[aria-expanded=true]]:-rotate-45"></span>
       </button>
     </div>
   </div>
+</header>
 
-  <ul id="mobile-menu" class="mobile-menu">
-    {links.map(link => (
-      <li><a href={`#${link.toLowerCase()}`} data-nav-link>{link}</a></li>
-    ))}
-  </ul>
-</nav>
-
-<style>
-  :root {
-    --nav-bg: rgba(255, 255, 255, 0.72);
-    --nav-border: rgba(255, 255, 255, 0.5);
-    --nav-shadow: 0 4px 30px rgba(28, 25, 23, 0.06);
-    --link-hover: rgba(28, 25, 23, 0.04);
-    --primary: #9C6B12;
-    --primary-glow: rgba(156, 107, 18, 0.4);
-    --text: #1C1917;
-    --text-muted: #6B6459;
-  }
-
-  :global(.dark) {
-    --nav-bg: rgba(20, 17, 12, 0.6);
-    --nav-border: rgba(245, 239, 224, 0.1);
-    --nav-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.55);
-    --link-hover: rgba(245, 239, 224, 0.08);
-    --primary: #D4AF37;
-    --primary-glow: rgba(212, 175, 55, 0.4);
-    --text: #F5EFE0;
-    --text-muted: #A79E8C;
-  }
-
-  /* --- Premium Scroll Progress --- */
-  #scroll-progress-container {
-    position: fixed;
-    top: 0; left: 0; right: 0;
-    height: 2px;
-    background: transparent;
-    z-index: 100;
-  }
-  
-  #scroll-progress {
-    height: 100%;
-    width: 100%;
-    background: linear-gradient(90deg, transparent, var(--primary));
-    box-shadow: 0 0 5px color-mix(in srgb, var(--primary-glow) 60%, transparent);
-    border-radius: 0 4px 4px 0;
-    position: relative;
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform 0.1s ease-out;
-  }
-
-  #scroll-progress::after {
-    content: '';
-    position: absolute; right: 0; top: -2px;
-    width: 5px; height: 5px;
-    background: #fff;
-    border-radius: 50%;
-    box-shadow: 0 0 6px var(--primary);
-  }
-
-  /* --- Floating Glass Navbar --- */
-  .site-nav {
-    position: fixed;
-    top: calc(1.5rem + env(safe-area-inset-top));
-    left: 50%;
-    transform: translateX(-50%);
-    z-index: 99;
-    width: 95%;
-    max-width: 56rem;
-    border-radius: 9999px;
-    background: var(--nav-bg);
-    backdrop-filter: blur(20px) saturate(180%);
-    -webkit-backdrop-filter: blur(20px) saturate(180%);
-    border: 1px solid var(--nav-border);
-    box-shadow: var(--nav-shadow), inset 0 1px 0 0 rgba(255, 255, 255, 0.1);
-    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), background 0.3s ease;
-  }
-
-  /* Hide navbar on scroll down, show on scroll up */
-  :global(body.scrolling-down) .site-nav { transform: translate(-50%, -150%); }
-
-  .nav-inner {
-    padding: 0.6rem 1rem;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-
-  .nav-logo {
-    font-family: 'JetBrains Mono', 'Sora', sans-serif;
-    font-weight: 700;
-    font-size: 1.1rem;
-    text-decoration: none;
-    letter-spacing: -0.04em;
-    color: var(--text);
-    display: flex;
-    align-items: center;
-    padding-left: 0.5rem;
-    transition: opacity 0.2s ease;
-  }
-  
-  .nav-logo:hover { opacity: 0.8; }
-  
-  .logo-dot { 
-    color: var(--primary); 
-    text-shadow: 0 0 12px var(--primary-glow);
-  }
-  
-  /* --- Links with Animated Hover Layers --- */
-  .nav-links {
-    display: flex;
-    gap: 0.2rem; 
-    list-style: none;
-    margin: 0; padding: 0;
-  }
- 
-  .nav-links a {
-    text-decoration: none;
-    position: relative;
-    padding: 0.5rem 1rem;
-    font-size: 0.88rem;
-    font-weight: 500;
-    border-radius: 9999px;
-    color: var(--text-muted);
-    transition: color 0.3s ease;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    z-index: 1;
-  }
-
-  .nav-links a::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: 9999px;
-    background: var(--link-hover);
-    opacity: 0;
-    transform: scale(0.85);
-    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-    z-index: -1;
-  }
-
-  .nav-links a:hover::before { opacity: 1; transform: scale(1); }
-  .nav-links a:hover { color: var(--text); }
-  
-  /* Active Link Aceternity Glow Effect */
-  .nav-links a.active { color: var(--text); font-weight: 600; }
-  .nav-links a.active::before {
-    opacity: 1;
-    transform: scale(1);
-    background: color-mix(in srgb, var(--primary) 15%, transparent);
-    border: 1px solid color-mix(in srgb, var(--primary) 30%, transparent);
-    box-shadow: 0 0 20px -5px var(--primary-glow);
-  }
-
-  /* --- Actions & Buttons --- */
-  .nav-actions { display: flex; align-items: center; gap: 0.5rem; }
-  
-  .theme-toggle {
-    background: transparent;
-    border: 1px solid transparent;
-    cursor: pointer;
-    color: var(--text);
-    width: 2.2rem; height: 2.2rem;
-    border-radius: 50%;
-    display: flex; align-items: center; justify-content: center;
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  }
-  
-  .theme-toggle:hover {
-    background: var(--link-hover);
-    border: 1px solid var(--nav-border);
-    transform: rotate(15deg) scale(1.1);
-  }
-
-  .menu-toggle {
-    display: none;
-    flex-direction: column;
-    justify-content: center;
-    gap: 4px;
-    width: 2.2rem; height: 2.2rem;
-    background: var(--link-hover);
-    border: 1px solid var(--nav-border);
-    border-radius: 50%;
-    cursor: pointer;
-    padding: 0;
-    transition: all 0.2s ease;
-  }
-  
-  .menu-toggle span {
-    display: block;
-    width: 1.1rem; height: 1.5px;
-    margin: 0 auto;
-    background: var(--text);
-    border-radius: 2px;
-    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease;
-  }
-  
-  .menu-toggle.open span:nth-child(1) { transform: translateY(5.5px) rotate(45deg); }
-  .menu-toggle.open span:nth-child(2) { opacity: 0; }
-  .menu-toggle.open span:nth-child(3) { transform: translateY(-5.5px) rotate(-45deg); }
-
-  /* --- Mobile Menu (Refined 3D Animation) --- */
-  .mobile-menu {
-    position: absolute;
-    top: calc(100% + 1rem);
-    left: 0; width: 100%;
-    list-style: none; margin: 0; padding: 0;
-    
-    opacity: 0; visibility: hidden;
-    transform: translateY(-15px) scale(0.95);
-    transform-origin: top center;
-    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-    
-    background: var(--nav-bg);
-    backdrop-filter: blur(24px) saturate(200%);
-    -webkit-backdrop-filter: blur(24px) saturate(200%);
-    border-radius: 1.5rem;
-    box-shadow: var(--nav-shadow);
-    border: 1px solid var(--nav-border);
-    overflow: hidden;
-  }
-  
-  .mobile-menu.open {
-    opacity: 1; visibility: visible;
-    transform: translateY(0) scale(1);
-    padding: 0.5rem 0;
-  }
-  
-  .mobile-menu li a {
-    display: flex; align-items: center;
-    padding: 1rem 1.5rem;
-    text-decoration: none;
-    color: var(--text-muted);
-    font-size: 0.95rem; font-weight: 500;
-    transition: all 0.3s ease;
-    position: relative;
-  }
-  
-  .mobile-menu li a::before {
-    content: '';
-    position: absolute; left: 0; top: 0; bottom: 0; width: 4px;
-    background: var(--primary);
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  }
-
-  .mobile-menu li a:hover, .mobile-menu li a.active {
-    background: color-mix(in srgb, var(--primary) 5%, transparent);
-    padding-left: 2rem;
-    color: var(--text);
-  }
-
-  .mobile-menu li a:hover::before, .mobile-menu li a.active::before { transform: scaleX(1); }
-
-  @media (max-width: 780px) {
-    .nav-links { display: none; }
-    .menu-toggle { display: flex; }
-    .site-nav { width: 92%; top: 1rem; }
-  }
-
-  /* Compact mobile */
-  @media (max-width: 480px) {
-    .site-nav { width: 94%; top: 0.6rem; }
-    .nav-inner { padding: 0.35rem 0.35rem 0.35rem 0.6rem; }
-    .nav-logo { font-size: 0.88rem; padding-left: 0.2rem; }
-    .nav-actions { gap: 0.25rem; }
-    .theme-toggle, .menu-toggle { width: 1.85rem; height: 1.85rem; }
-    .theme-icon { width: 16px; height: 16px; }
-    .mobile-menu { top: calc(100% + 0.5rem); border-radius: 1rem; }
-    .mobile-menu li a { padding: 0.65rem 1rem; font-size: 0.82rem; }
-  }
-</style>
-
-<script is:inline>
-  (() => {
-    // Theme Toggling logic
-    const btn = document.getElementById("theme-toggle");
-    const sun = document.getElementById("icon-sun");
-    const moon = document.getElementById("icon-moon");
-
-    function updateIcons() {
-      const isDark = document.documentElement.classList.contains("dark");
-      sun.style.display = isDark ? "none" : "block";
-      moon.style.display = isDark ? "block" : "none";
-    }
-    
-    // Initial check (Assuming global script handles the class injection, this syncs icons)
-    updateIcons();
-
-    btn.addEventListener("click", () => {
-      document.documentElement.classList.toggle("dark");
-      localStorage.setItem("theme", document.documentElement.classList.contains("dark") ? "dark" : "light");
-      updateIcons();
-    });
-
-    // Mobile Menu logic
-    const menuToggle = document.getElementById("menu-toggle");
-    const mobileMenu = document.getElementById("mobile-menu");
-    
-    menuToggle.addEventListener("click", () => {
-      const open = mobileMenu.classList.toggle("open");
-      menuToggle.classList.toggle("open", open);
-      menuToggle.setAttribute("aria-expanded", String(open));
-    });
-    
-    mobileMenu.querySelectorAll("a").forEach(a => a.addEventListener("click", () => {
-      mobileMenu.classList.remove("open");
-      menuToggle.classList.remove("open");
-      menuToggle.setAttribute("aria-expanded", "false");
-    }));
-
-    // Scroll Progress & Hide Nav on Scroll Down
-    const progress = document.getElementById("scroll-progress");
-    let lastScroll = window.scrollY;
-
-    function updateScrollState() {
-      const h = document.documentElement;
-      const currentScroll = h.scrollTop;
-      
-      // Update Progress Bar
-      const scrolled = currentScroll / (h.scrollHeight - h.clientHeight) * 100;
-      progress.style.transform = `scaleX(${(scrolled || 0) / 100})`;
-
-      // Hide/Show Navbar Header
-      if (currentScroll > lastScroll && currentScroll > 80) {
-        document.body.classList.add("scrolling-down");
-        mobileMenu.classList.remove("open"); // Auto close mobile menu on scroll down
-        menuToggle.classList.remove("open");
-      } else {
-        document.body.classList.remove("scrolling-down");
+<!-- Fullscreen Clip-Path Wipe Navigation Overlay (Nickho bold-nav-full) -->
+<div
+  id="fullscreen-nav-overlay"
+  data-open="false"
+  aria-hidden="true"
+  class="nav-overlay-tile fixed inset-0 z-[60] flex flex-col justify-between overflow-y-auto bg-studio-accent px-5 pt-24 pb-8 text-studio-accent-ink sm:px-12 sm:pt-28 sm:pb-10"
+>
+  <nav aria-label="Fullscreen navigation" class="mx-auto flex w-full max-w-5xl flex-1 items-center">
+    <ul class="nav-overlay-list m-0 flex w-full list-none flex-col gap-2 p-0">
+      {
+        navLinks.map((link) => (
+          <li class="nav-overlay-item border-b border-studio-accent-ink/15 py-2">
+            <a
+              href={link.href}
+              data-overlay-link
+              class="btn-kinetic group flex items-baseline justify-between gap-4 text-studio-accent-ink no-underline"
+            >
+              <span class="btn-kinetic-track font-display text-[clamp(2.25rem,6vw,4.5rem)] leading-[1.08] font-medium tracking-[-0.02em]">
+                <span class="btn-kinetic-primary" data-i18n={link.key}>{link.fallback}</span>
+                <span class="btn-kinetic-hover" aria-hidden="true" data-i18n={link.key}>{link.fallback}</span>
+              </span>
+              <span class="tabular font-mono text-xs font-semibold opacity-65">
+                {link.index}
+              </span>
+            </a>
+          </li>
+        ))
       }
-      lastScroll = currentScroll;
-    }
-    document.addEventListener("scroll", updateScrollState, { passive: true });
-    updateScrollState();
+    </ul>
+  </nav>
 
-    // Scroll Spy for Active Links
-    const navLinks = document.querySelectorAll("[data-nav-link]");
-    const sections = Array.from(navLinks)
-      .map(a => {
-        try { return document.querySelector(a.getAttribute("href")); } catch { return null; }
-      }).filter(Boolean);
-
-    const spyObserver = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          const id = entry.target.getAttribute("id");
-          navLinks.forEach(a => {
-            if(a.getAttribute("href") === `#${id}`) {
-               a.classList.add("active");
-            } else {
-               a.classList.remove("active");
-            }
-          });
-        }
-      });
-    }, { rootMargin: "-40% 0px -60% 0px" }); // Adjusted offsets for more accurate spying
-    
-    sections.forEach(s => spyObserver.observe(s));
-  })();
-</script>
-
-<script is:inline>
-  (() => {
-    // Skip entirely on touch devices or when motion is reduced
-    const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-    const okMotion = window.matchMedia("(prefers-reduced-motion: no-preference)").matches;
-    if (!fine || !okMotion) return;
-
-    document.documentElement.classList.add("has-custom-cursor");
-
-    const dot = document.createElement("div");
-    dot.id = "luxe-cursor-dot";
-    const ring = document.createElement("div");
-    ring.id = "luxe-cursor-ring";
-    const ringVisual = document.createElement("div");
-    ringVisual.className = "ring-visual";
-    ring.appendChild(ringVisual);
-    document.body.append(dot, ring);
-
-    let dx = 0, dy = 0, rx = 0, ry = 0, mx = 0, my = 0;
-
-    window.addEventListener("mousemove", (e) => {
-      mx = e.clientX; my = e.clientY;
-      dot.style.transform = `translate3d(${mx}px, ${my}px, 0)`;
-    }, { passive: true });
-
-    function loop() {
-      rx += (mx - rx) * 0.18;
-      ry += (my - ry) * 0.18;
-      ring.style.transform = `translate3d(${rx}px, ${ry}px, 0)`;
-      requestAnimationFrame(loop);
-    }
-    requestAnimationFrame(loop);
-
-    document.addEventListener("mouseover", (e) => {
-      if (e.target.closest("a, button, .tilt-card, .card, .glow-card, [data-magnetic], [data-magnetic-soft]")) {
-        ring.classList.add("is-active");
-      }
-    });
-    document.addEventListener("mouseout", (e) => {
-      if (e.target.closest("a, button, .tilt-card, .card, .glow-card, [data-magnetic], [data-magnetic-soft]")) {
-        ring.classList.remove("is-active");
-      }
-    });
-
-    // Subtle 3D tilt + glare for any element marked .tilt-card across the site
-    document.querySelectorAll(".tilt-card").forEach((card) => {
-      card.addEventListener("mousemove", (e) => {
-        const rect = card.getBoundingClientRect();
-        const px = (e.clientX - rect.left) / rect.width;
-        const py = (e.clientY - rect.top) / rect.height;
-        const rotY = (px - 0.5) * 8;
-        const rotX = (0.5 - py) * 8;
-        card.style.transform = `perspective(900px) rotateX(${rotX}deg) rotateY(${rotY}deg) translateY(-4px)`;
-        card.style.setProperty("--gx", `${px * 100}%`);
-        card.style.setProperty("--gy", `${py * 100}%`);
-      });
-      card.addEventListener("mouseleave", () => {
-        card.style.transform = "perspective(900px) rotateX(0) rotateY(0) translateY(0)";
-      });
-    });
-  })();
-</script>
+  <div class="mx-auto flex w-full max-w-5xl flex-wrap items-center justify-between gap-4 border-t border-studio-accent-ink/20 pt-5 text-xs font-semibold">
+    <div class="flex flex-wrap items-center gap-5">
+      <a href="mailto:fairuzaldaperkasa@gmail.com" class="text-studio-accent-ink no-underline hover:underline">
+        fairuzaldaperkasa@gmail.com
+      </a>
+      <a href="https://wa.me/6285237693244" target="_blank" rel="noopener noreferrer" class="text-studio-accent-ink no-underline hover:underline">
+        WhatsApp
+      </a>
+    </div>
+    <div class="flex items-center gap-5">
+      <a href="https://github.com/FairuzAldaPerkasa" target="_blank" rel="noopener noreferrer" class="text-studio-accent-ink no-underline hover:underline">
+        GitHub
+      </a>
+      <a href="https://linkedin.com/in/fairuzaldaperkasa" target="_blank" rel="noopener noreferrer" class="text-studio-accent-ink no-underline hover:underline">
+        LinkedIn
+      </a>
+    </div>
+  </div>
+</div>

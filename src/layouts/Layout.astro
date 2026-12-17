@@ -1,91 +1,72 @@
+---
+import "../styles/global.css";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = "Fairuz Alda Perkasa — Developer",
+  description = "Portofolio Fairuz Alda Perkasa, Developer yang membangun aplikasi web, sistem internal, dan analitik data dari spesifikasi hingga rilis produksi.",
+} = Astro.props;
+
+const siteUrl = "https://fairuzaldaperkasa.github.io/my-portfolio";
+---
+
 <!doctype html>
-<html lang="en">
-    <head>
-        <meta charset="utf-8" />
-        <meta name="viewport" content="width=device-width" />
-        <link rel="icon" type="image/x-icon" href="/favicon.ico" />
-        
-        <meta name="generator" content={Astro.generator} />
-        <title>Web Portofolio Fairuz</title>
-    </head>
-    <body>
-        <slot />
-    </body>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={siteUrl} />
+    <link rel="icon" type="image/svg+xml" href={`${import.meta.env.BASE_URL}/favicon.svg`} />
+    <link rel="icon" type="image/x-icon" href={`${import.meta.env.BASE_URL}/favicon.ico`} />
+    <link rel="apple-touch-icon" href={`${import.meta.env.BASE_URL}/logo.png`} />
+    <meta name="theme-color" content="#0E0D0B" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={siteUrl} />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <script is:inline>
+      (() => {
+        try {
+          const savedTheme = localStorage.getItem("portfolio_theme");
+          if (savedTheme === "light") {
+            document.documentElement.classList.add("light");
+          }
+        } catch {
+          // Ignore storage errors
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <!-- Persistent architectural vertical hairline grid (Nickho Motorsports scaffolding) -->
+    <div class="studio-grid-lines" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
+    <a href="#main-content" class="skip-link" data-i18n="skip.content">
+      Lompat ke konten utama
+    </a>
+    <slot />
+    <script>
+      import "../scripts/client";
+    </script>
+  </body>
 </html>
-
-<style>
-    html,
-    body {
-        margin: 0;
-        width: 100%;
-        height: 100%;
-    }
-
-    @media (prefers-reduced-motion: no-preference) {
-        html {
-            scroll-behavior: smooth;
-        }
-    }
-    @media (prefers-reduced-motion: no-preference) {
-        :global(body.motion-ready section),
-        :global(body.motion-ready footer.site-footer) {
-            transform-origin: 50% 0%;
-            transform: translate3d(0, var(--ms-y, 0px), 0) scale(var(--ms-scale, 1));
-            opacity: var(--ms-opacity, 1);
-            filter: blur(var(--ms-blur, 0px));
-            transition:
-                transform 0.5s cubic-bezier(0.16, 1, 0.3, 1),
-                opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1),
-                filter 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-            will-change: transform, opacity, filter;
-        }
-    }
-</style>
-
-<script is:inline>
-    (() => {
-        const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        if (reduceMotion) return;
-
-        document.body.classList.add("motion-ready");
-
-        const els = Array.from(document.querySelectorAll("section, footer.site-footer"));
-        if (!els.length) return;
-
-        let ticking = false;
-
-        function update() {
-            ticking = false;
-            const vh = window.innerHeight;
-            const half = vh / 2;
-
-            for (const el of els) {
-                const rect = el.getBoundingClientRect();
-                // Skip work for sections far outside the viewport in either direction.
-                if (rect.bottom < -vh || rect.top > vh * 2) continue;
-
-                const center = rect.top + rect.height / 2;
-                const distance = center - half;
-                const range = half + rect.height / 2;
-                const progress = Math.max(-1, Math.min(1, distance / range));
-                const abs = Math.abs(progress);
-
-                el.style.setProperty("--ms-y", `${progress * 16}px`);
-                el.style.setProperty("--ms-scale", `${1 - abs * 0.03}`);
-                el.style.setProperty("--ms-opacity", `${1 - abs * 0.3}`);
-                el.style.setProperty("--ms-blur", `${abs * 1.5}px`);
-            }
-        }
-
-        function onScroll() {
-            if (!ticking) {
-                ticking = true;
-                requestAnimationFrame(update);
-            }
-        }
-
-        update();
-        window.addEventListener("scroll", onScroll, { passive: true });
-        window.addEventListener("resize", onScroll);
-    })();
-</script>

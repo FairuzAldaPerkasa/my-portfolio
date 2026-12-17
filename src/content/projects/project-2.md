@@ -1,10 +1,10 @@
 ---
 title: "Dashboard Analisis Truk Air Isi Ulang"
-description: "Dashboard interaktif berbasis Streamlit untuk analisis bisnis operasional truk air isi ulang, menyediakan wawasan kinerja keuangan dan efisiensi armada."
-problem: "Sulitnya melacak performa keuangan, efisiensi armada, dan produktivitas sopir secara terpusat pada operasional bisnis pengiriman air."
+description: "Dasbor analitik operasional berbasis Streamlit untuk memantau kinerja keuangan, efisiensi armada, dan produktivitas sopir truk air isi ulang."
+problem: "Pemilik usaha kesulitan mengevaluasi profitabilitas, biaya operasional per liter, dan kinerja tiap sopir karena catatan keuangan tidak terpusat."
 tech: ["Python", "Streamlit", "Pandas", "Plotly"]
-role: "Data Analyst & Developer — Merancang visualisasi data dan membangun sistem analitik operasional."
-impact: "Memberikan kemudahan dalam memantau profitabilitas bisnis, mengidentifikasi ROI, serta mengalkulasi tingkat efisiensi operasional (Rp/Liter)."
+role: "Developer & Data Analyst — Pemodelan metrik operasional dan pembangunan dasbor interaktif."
+impact: "Memudahkan pemantauan margin, ROI, dan biaya operasional per liter (Rp/Liter) secara langsung dari satu tampilan. [TBD: persentase efisiensi biaya]"
 githubUrl: "https://github.com/FairuzAldaPerkasa/Project-Visualisasi-Dataset-Keuangan-Truk-"
 demoUrl: "https://fairuzaldaperkasa-keuangan-truk-air-isi-ulang.streamlit.app/"
 date: 2025-06-16

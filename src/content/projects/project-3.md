@@ -1,10 +1,10 @@
 ---
 title: "Dashboard Analisis Kecanduan Media Sosial Siswa"
-description: "Dashboard interaktif untuk menganalisis pola kecanduan media sosial pada siswa dengan fokus pada demografi, kesehatan mental, dan platform paling adiktif."
-problem: "Kebutuhan untuk mengidentifikasi korelasi antara durasi penggunaan media sosial, kualitas tidur, dan kesehatan mental guna menentukan intervensi yang tepat."
+description: "Dasbor interaktif untuk memetakan pola penggunaan media sosial siswa berdasarkan demografi, kualitas tidur, dan indikator kesehatan mental."
+problem: "Data survei penggunaan media sosial siswa perlu diolah secara statistik agar sekolah dan pendidik dapat melihat korelasi durasi layar, tidur, dan kesehatan mental."
 tech: ["Python", "Streamlit", "Pandas", "Plotly"]
-role: "Data Analyst & Developer — Melakukan pembersihan data, uji statistik, dan membangun antarmuka dasbor."
-impact: "Menyediakan wawasan berbasis uji statistik (T-Test, ANOVA, Korelasi Pearson) untuk mendukung program edukasi dan intervensi kesehatan mental."
+role: "Developer & Data Analyst — Pembersihan data, uji statistik (T-Test, ANOVA, Pearson), dan antarmuka dasbor."
+impact: "Menyajikan hasil uji statistik dalam visualisasi yang mudah dipahami untuk mendukung program edukasi dan intervensi kesehatan mental siswa. [TBD: jumlah responden / instansi pengguna]"
 githubUrl: "https://github.com/FairuzAldaPerkasa/Visualisasi-Kecanduan-Medsos"
 demoUrl: "https://plxbqumhstq347xqbcnw42.streamlit.app/"
 date: 2025-06-29

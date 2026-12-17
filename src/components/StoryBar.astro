@@ -1,0 +1,57 @@
+---
+const chapters = [
+  { id: "home", num: "01", key: "bar.hero", label: "Hero" },
+  { id: "about", num: "02", key: "nav.about", label: "Tentang" },
+  { id: "how-i-think", num: "03", key: "bar.think", label: "Proses" },
+  { id: "projects", num: "04", key: "nav.projects", label: "Proyek" },
+  { id: "stack", num: "05", key: "nav.stack", label: "Stack" },
+  { id: "contact", num: "06", key: "nav.contact", label: "Kontak" },
+];
+---
+
+<!-- MonoTheDesigner-inspired Bottom Interactive Story Scrubber & Wireframe/Studio Switch -->
+<div
+  id="story-toolbar"
+  role="region"
+  aria-label="Story navigation toolbar"
+  class="fixed bottom-4 left-1/2 z-40 hidden -translate-x-1/2 items-center gap-1.5 rounded-full border border-studio-border-strong bg-[var(--surface-overlay)] px-2.5 py-1.5 shadow-2xl backdrop-blur-md xl:flex"
+>
+  <nav aria-label="Chapter scrubber" class="flex items-center gap-0.5">
+    {
+      chapters.map((ch) => (
+        <a
+          href={`#${ch.id}`}
+          data-scrubber-link={ch.id}
+          data-active={ch.id === "home" ? "true" : "false"}
+          class="inline-flex min-h-9 items-center gap-1.5 whitespace-nowrap rounded-full px-3 text-xs font-medium text-studio-muted no-underline transition-colors duration-150 hover:text-studio-ink data-[active=true]:bg-studio-inset data-[active=true]:text-studio-accent"
+        >
+          <span class="tabular text-[10px] opacity-65">{ch.num}</span>
+          <span data-i18n={ch.key}>{ch.label}</span>
+        </a>
+      ))
+    }
+  </nav>
+
+  <span class="mx-1 h-4 w-px bg-studio-border" aria-hidden="true"></span>
+
+  <!-- Auto-Play Story Scroll Toggle -->
+  <button
+    type="button"
+    data-story-play
+    aria-pressed="false"
+    class="btn-press inline-flex min-h-9 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full border border-studio-border bg-studio-elevated px-3 text-xs font-semibold text-studio-ink hover:border-studio-accent hover:text-studio-accent"
+  >
+    <span data-play-label data-i18n="bar.play">Putar</span>
+    <span data-scroll-pct class="tabular font-mono text-[11px] text-studio-accent">0%</span>
+  </button>
+
+  <!-- Wireframe / Studio "Taste Switch" Toggle -->
+  <button
+    type="button"
+    data-wireframe-toggle
+    aria-pressed="false"
+    class="btn-press inline-flex min-h-9 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full border border-studio-border bg-studio-elevated px-3 text-xs font-semibold text-studio-muted hover:border-studio-accent hover:text-studio-ink [&[aria-pressed=true]]:border-studio-accent [&[aria-pressed=true]]:bg-studio-accent [&[aria-pressed=true]]:text-studio-accent-ink"
+  >
+    <span data-i18n="bar.wireframe">Blueprint</span>
+  </button>
+</div>
