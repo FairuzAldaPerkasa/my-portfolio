@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="fa-bg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E1A15" />
+      <stop offset="100%" stop-color="#0E0D0B" />
+    </linearGradient>
+    <linearGradient id="fa-gold" x1="12" y1="12" x2="54" y2="54" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F0CE8E" />
+      <stop offset="100%" stop-color="#C89B54" />
+    </linearGradient>
+  </defs>
+  <!-- Rounded studio seal -->
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#fa-bg)" stroke="url(#fa-gold)" stroke-opacity="0.45" stroke-width="2" />
+  <!-- Geometric architectural F -->
+  <path d="M16 46V18H36" stroke="#F4EFE6" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M16 32H30" stroke="#F4EFE6" stroke-width="4.4" stroke-linecap="round" />
+  <!-- Interlocking A leg & golden crossbar -->
+  <path d="M31 46L41 18L50 46" stroke="url(#fa-gold)" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M35.5 36.5H46" stroke="url(#fa-gold)" stroke-width="3.6" stroke-linecap="round" />
+  <!-- Signature warm studio precision dot -->
+  <circle cx="48" cy="18" r="2.8" fill="#F0CE8E" />
+</svg>
