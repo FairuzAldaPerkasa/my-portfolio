@@ -8,13 +8,11 @@ const projectsSorted = [...allProjects]
   .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
   .slice(0, 5);
 
-const marqueeItems = [
-  "Fairuz Alda Perkasa",
-  "Developer",
-  "Full-Stack Web",
-  "Data & Machine Learning",
-  "Docker & CI/CD",
-  "Yogyakarta",
+const proofStrip = [
+  { num: "01", value: "3.94 / 4.00", key: "hero.proof1", fallback: "S1 Informatika · UAD" },
+  { num: "02", value: "PT. Sasa Inti", key: "hero.proof2", fallback: "Ex-IT Website Developer Intern" },
+  { num: "03", value: "Bangkit '24", key: "hero.proof3", fallback: "Machine Learning Cohort" },
+  { num: "04", value: "End-to-End", key: "hero.proof4", fallback: "Web · API · Data/ML · CI/CD" },
 ];
 ---
 
@@ -218,15 +216,23 @@ const marqueeItems = [
     </div>
   </div>
 
-  <!-- Kinetic Marquee Band -->
-  <div class="gta-marquee relative z-10 mt-4" aria-hidden="true">
-    <div class="gta-marquee-track">
+  <!-- Quiet Warm Studio Editorial Proof Ledger (replaces noisy sliding marquee) -->
+  <div class="relative z-10 mt-6 border-y border-studio-border bg-studio-elevated/65">
+    <div class="mx-auto grid max-w-6xl grid-cols-2 divide-x divide-y divide-studio-border px-4 sm:px-8 lg:grid-cols-4 lg:divide-y-0">
       {
-        [...marqueeItems, ...marqueeItems].map((item) => (
-          <span class="inline-flex items-center gap-4 font-display text-lg font-medium tracking-wide text-studio-ink/80">
-            <span>{item}</span>
-            <span class="h-1.5 w-1.5 rounded-full bg-studio-accent"></span>
-          </span>
+        proofStrip.map((item) => (
+          <div class="px-3.5 py-4 sm:px-5 sm:py-5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="tabular font-mono text-[11px] text-studio-accent">{item.num}</span>
+              <span class="h-1 w-1 rounded-full bg-studio-border-strong" aria-hidden="true"></span>
+            </div>
+            <p class="mt-1.5 mb-0 font-display text-base font-medium tracking-[-0.01em] text-studio-ink sm:text-lg">
+              {item.value}
+            </p>
+            <p data-i18n={item.key} class="mt-0.5 mb-0 text-xs text-studio-muted">
+              {item.fallback}
+            </p>
+          </div>
         ))
       }
     </div>

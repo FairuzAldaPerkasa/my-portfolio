@@ -23,11 +23,11 @@ export const TRANSLATIONS: Record<LangCode, TranslationDict> = {
     "meta.description":
       "Portofolio Fairuz Alda Perkasa, Developer yang membangun aplikasi web, sistem internal, dan analitik data dari spesifikasi hingga rilis produksi.",
     "skip.content": "Lompat ke konten utama",
-    "nav.about": "Tentang",
-    "nav.projects": "Proyek",
-    "nav.stack": "Tech Stack",
-    "nav.credentials": "Sertifikat",
-    "nav.contact": "Kontak",
+    "nav.about": "Profil",
+    "nav.projects": "Karya",
+    "nav.stack": "Perangkat",
+    "nav.credentials": "Lisensi",
+    "nav.contact": "Hubungi",
     "nav.cta": "Hubungi",
     "nav.menuOpen": "Buka menu navigasi",
     "nav.themeToggle": "Ganti tema terang/gelap",
@@ -42,6 +42,10 @@ export const TRANSLATIONS: Record<LangCode, TranslationDict> = {
     "hero.ctaSecondary": "Unduh CV",
     "hero.stripLabel": "Sorotan karya terbaru",
     "hero.cardHint": "Buka studi kasus",
+    "hero.proof4": "Web · API · Data/ML · CI/CD",
+    "hero.proof3": "Machine Learning Cohort",
+    "hero.proof2": "Ex-IT Website Developer Intern",
+    "hero.proof1": "S1 Informatika · UAD",
     "pose.wave": "Sapa",
     "pose.think": "Analisa",
     "pose.code": "Coding",
@@ -59,7 +63,7 @@ export const TRANSLATIONS: Record<LangCode, TranslationDict> = {
     "react.cheer": "Mantap! Siap kolaborasi bareng tim Anda",
     "react.rocket": "Siap deploy ke produksi!",
 
-    "think.heading": "Cara Saya Berpikir & Membangun",
+    "think.heading": "Dari Spesifikasi ke Produksi",
     "think.quoteLabel": "Prinsip kerja — coba tangkap stiker yang menghindar",
     "think.q1": "SOFTWARE YANG BAIK",
     "think.q2": "TIDAK PERNAH",
@@ -78,13 +82,13 @@ export const TRANSLATIONS: Record<LangCode, TranslationDict> = {
     "think.holdPrompt": "Tekan & tahan kartu ini untuk membongkar lapisan arsitektur",
     "think.releasePrompt": "Lepaskan untuk menyusun kembali arsitektur!",
 
-    "bar.hero": "Hero",
-    "bar.think": "Proses",
+    "bar.hero": "Beranda",
+    "bar.think": "Alur Kerja",
     "bar.play": "Putar",
     "bar.pause": "Jeda",
     "bar.wireframe": "Blueprint",
 
-    "about.heading": "Tentang & Perjalanan",
+    "about.heading": "Di Balik Layar & Rekam Jejak",
     "about.lead":
       "Saya Fairuz Alda Perkasa, Developer lulusan S1 Informatika Universitas Ahmad Dahlan (IPK 3.94/4.00) yang terbiasa mengerjakan sistem secara menyeluruh: dari perancangan arsitektur, antarmuka, backend, basis data, hingga deployment Docker & CI/CD.",
     "about.body":
@@ -121,7 +125,7 @@ export const TRANSLATIONS: Record<LangCode, TranslationDict> = {
     "exp.experience-3.a0": "Mendampingi praktikum Artificial Intelligence, Grafika Komputer, dan pemrograman dasar selama 4 semester.",
     "exp.experience-3.a1": "Membantu mahasiswa membedah konsep algoritma, debugging kode, serta evaluasi tugas praktikum.",
 
-    "projects.heading": "Studi Kasus Pilihan",
+    "projects.heading": "Karya yang Sudah Dirilis",
     "projects.subtitle":
       "Lima proyek nyata yang saya bangun — diringkas dari masalah, pendekatan teknis, hingga hasil yang dicapai.",
     "projects.openCase": "Baca detail",
@@ -162,7 +166,7 @@ export const TRANSLATIONS: Record<LangCode, TranslationDict> = {
     "proj.project-1.role": "Data Analyst — Eksplorasi data, segmentasi RFM, dan pembuatan dasbor.",
     "proj.project-1.impact": "Menghasilkan pemetaan tren penjualan bulanan dan segmen pelanggan utama melalui analisis RFM yang dapat difilter secara interaktif. [TBD: volume transaksi]",
 
-    "stack.heading": "Kemampuan & Tech Stack",
+    "stack.heading": "Perangkat & Arsitektur Teknis",
     "stack.subtitle":
       "Bahasa pemrograman, framework, basis data, machine learning, dan perangkat yang saya gunakan di proyek nyata.",
     "stack.filterAll": "Semua",
@@ -188,7 +192,7 @@ export const TRANSLATIONS: Record<LangCode, TranslationDict> = {
     "stack.collaboration.title": "Cara Kerja & Kolaborasi",
     "stack.collaboration.summary": "Cara berkolaborasi bersama tim teknik maupun non-teknis.",
 
-    "credentials.heading": "Sertifikat & Pencapaian",
+    "credentials.heading": "Sertifikasi & Kontribusi Nyata",
     "credentials.subtitle":
       "Pelatihan resmi, sertifikasi teknis, dan kontribusi yang mendukung pekerjaan saya.",
     "credentials.preview": "Lihat sertifikat",
@@ -209,7 +213,7 @@ export const TRANSLATIONS: Record<LangCode, TranslationDict> = {
     "ach.0": "Pembicara di Informatics Esport Championship",
     "ach.1": "Berkontribusi pada proyek open-source",
 
-    "contact.heading": "Punya proyek atau peluang kerja?",
+    "contact.heading": "Mari Bahas Kebutuhan Sistem Anda",
     "contact.subtitle":
       "Kirim ringkasan kebutuhan Anda lewat formulir di bawah, atau hubungi langsung melalui Email dan WhatsApp.",
     "contact.nameLabel": "Nama Anda",
@@ -261,11 +265,11 @@ export const TRANSLATIONS: Record<LangCode, TranslationDict> = {
     "meta.description":
       "Portfolio of Fairuz Alda Perkasa, a Developer building web applications, internal systems, and data/ML tools from specification to production.",
     "skip.content": "Skip to main content",
-    "nav.about": "About",
-    "nav.projects": "Projects",
-    "nav.stack": "Tech Stack",
-    "nav.credentials": "Credentials",
-    "nav.contact": "Contact",
+    "nav.about": "Profile",
+    "nav.projects": "Work",
+    "nav.stack": "Toolkit",
+    "nav.credentials": "Verified",
+    "nav.contact": "Connect",
     "nav.cta": "Get in touch",
     "nav.menuOpen": "Toggle navigation menu",
     "nav.themeToggle": "Switch light or dark theme",
@@ -280,6 +284,10 @@ export const TRANSLATIONS: Record<LangCode, TranslationDict> = {
     "hero.ctaSecondary": "Download CV",
     "hero.stripLabel": "Selected recent work",
     "hero.cardHint": "Open case study",
+    "hero.proof4": "Web · API · Data/ML · CI/CD",
+    "hero.proof3": "Machine Learning Cohort",
+    "hero.proof2": "Ex-IT Website Developer Intern",
+    "hero.proof1": "B.Sc. Informatics · UAD",
     "pose.wave": "Wave",
     "pose.think": "Think",
     "pose.code": "Code",
@@ -297,7 +305,7 @@ export const TRANSLATIONS: Record<LangCode, TranslationDict> = {
     "react.cheer": "Awesome! Ready to collaborate with your team",
     "react.rocket": "Ready to ship to production!",
 
-    "think.heading": "How I Think & Build",
+    "think.heading": "From Spec to Production",
     "think.quoteLabel": "Working principle — try to catch the dodging sticker",
     "think.q1": "GOOD SOFTWARE",
     "think.q2": "NEVER",
@@ -316,13 +324,13 @@ export const TRANSLATIONS: Record<LangCode, TranslationDict> = {
     "think.holdPrompt": "Press & hold this stack to explode the architecture layers",
     "think.releasePrompt": "Release to reassemble the stack!",
 
-    "bar.hero": "Hero",
-    "bar.think": "Process",
+    "bar.hero": "Start",
+    "bar.think": "Workflow",
     "bar.play": "Play",
     "bar.pause": "Pause",
     "bar.wireframe": "Blueprint",
 
-    "about.heading": "About & Journey",
+    "about.heading": "Background & Track Record",
     "about.lead":
       "I am Fairuz Alda Perkasa, an Informatics graduate from Universitas Ahmad Dahlan (GPA 3.94/4.00) who builds software end-to-end: architecture, interface, backend, database design, and Docker CI/CD deployment.",
     "about.body":
@@ -359,7 +367,7 @@ export const TRANSLATIONS: Record<LangCode, TranslationDict> = {
     "exp.experience-3.a0": "Guided lab sessions in AI, Computer Graphics, and core programming across 4 academic semesters.",
     "exp.experience-3.a1": "Helped students break down algorithms, debug code, and evaluate lab assignments.",
 
-    "projects.heading": "Selected Case Studies",
+    "projects.heading": "Shipped Systems & Analytics",
     "projects.subtitle":
       "Five real projects I built — structured around the problem, technical approach, and outcome.",
     "projects.openCase": "Read case study",
@@ -400,7 +408,7 @@ export const TRANSLATIONS: Record<LangCode, TranslationDict> = {
     "proj.project-1.role": "Data Analyst — Exploratory data analysis, RFM customer segmentation, and dashboard creation.",
     "proj.project-1.impact": "Produced filterable monthly revenue trends and RFM customer segments for actionable business review. [TBD: rows processed]",
 
-    "stack.heading": "Capabilities & Tech Stack",
+    "stack.heading": "Engineering Toolkit",
     "stack.subtitle":
       "Languages, frameworks, databases, machine learning tools, and practices I use in production work.",
     "stack.filterAll": "All",
@@ -426,7 +434,7 @@ export const TRANSLATIONS: Record<LangCode, TranslationDict> = {
     "stack.collaboration.title": "Working Style",
     "stack.collaboration.summary": "How I collaborate with engineering and non-technical teams.",
 
-    "credentials.heading": "Certificates & Achievements",
+    "credentials.heading": "Verified Training & Recognition",
     "credentials.subtitle":
       "Formal training, technical certifications, and community contributions.",
     "credentials.preview": "Preview certificate",
@@ -447,7 +455,7 @@ export const TRANSLATIONS: Record<LangCode, TranslationDict> = {
     "ach.0": "Speaker at Informatics Esport Championship",
     "ach.1": "Contributed to open-source project",
 
-    "contact.heading": "Have a project or role in mind?",
+    "contact.heading": "Let’s Scope Your Next Build",
     "contact.subtitle":
       "Send a short brief using the form below, or reach out directly via Email or WhatsApp.",
     "contact.nameLabel": "Your Name",
@@ -499,11 +507,11 @@ export const TRANSLATIONS: Record<LangCode, TranslationDict> = {
     "meta.description":
       "Webアプリケーション、社内システム、データ分析・機械学習ツールを設計から本番公開まで手がけるデベロッパーのポートフォリオ。",
     "skip.content": "メインコンテンツへ移動",
-    "nav.about": "概要",
-    "nav.projects": "制作実績",
-    "nav.stack": "技術スタック",
-    "nav.credentials": "資格・実績",
-    "nav.contact": "連絡先",
+    "nav.about": "経歴",
+    "nav.projects": "実績",
+    "nav.stack": "ツール",
+    "nav.credentials": "認定",
+    "nav.contact": "相談",
     "nav.cta": "お問い合わせ",
     "nav.menuOpen": "メニューを開く",
     "nav.themeToggle": "テーマを切り替え",
@@ -518,6 +526,10 @@ export const TRANSLATIONS: Record<LangCode, TranslationDict> = {
     "hero.ctaSecondary": "履歴書 (CV)",
     "hero.stripLabel": "最近の主なプロジェクト",
     "hero.cardHint": "詳細を見る",
+    "hero.proof4": "Web・API・Data/ML・CI/CD",
+    "hero.proof3": "機械学習コホート",
+    "hero.proof2": "元IT Web開発インターン",
+    "hero.proof1": "情報工学学士・UAD",
     "pose.wave": "挨拶",
     "pose.think": "分析",
     "pose.code": "開発",
@@ -535,7 +547,7 @@ export const TRANSLATIONS: Record<LangCode, TranslationDict> = {
     "react.cheer": "チームでの協働準備万端です！",
     "react.rocket": "本番リリース準備完了！",
 
-    "think.heading": "思考プロセスと開発手法",
+    "think.heading": "仕様から本番リリースまで",
     "think.quoteLabel": "開発の信条 — 逃げるステッカーを捕まえてみてください",
     "think.q1": "良いソフトウェアは",
     "think.q2": "決してユーザーを",
@@ -555,12 +567,12 @@ export const TRANSLATIONS: Record<LangCode, TranslationDict> = {
     "think.releasePrompt": "離すと元の構成に戻ります！",
 
     "bar.hero": "トップ",
-    "bar.think": "プロセス",
+    "bar.think": "開発フロー",
     "bar.play": "再生",
     "bar.pause": "一時停止",
     "bar.wireframe": "設計図",
 
-    "about.heading": "経歴と取り組み",
+    "about.heading": "経歴と歩み",
     "about.lead":
       "Ahmad Dahlan大学情報工学科卒業（GPA 3.94/4.00）。設計、フロントエンド、バックエンド、DB設計、Docker・CI/CDデプロイまで一貫して担当するデベロッパーです。",
     "about.body":
@@ -594,7 +606,7 @@ export const TRANSLATIONS: Record<LangCode, TranslationDict> = {
     "exp.experience-3.a0": "AI、CG、プログラミング基礎の演習授業を4学期間サポート。",
     "exp.experience-3.a1": "アルゴリズム理解、デバッグ支援、課題評価を担当。",
 
-    "projects.heading": "主なケーススタディ",
+    "projects.heading": "公開プロダクトと分析事例",
     "projects.subtitle": "課題・アプローチ・成果の3点で整理した5つの開発実績です。",
     "projects.openCase": "詳細を読む",
     "projects.problemLabel": "課題",
@@ -634,7 +646,7 @@ export const TRANSLATIONS: Record<LangCode, TranslationDict> = {
     "proj.project-1.role": "Data Analyst — 探索的データ分析、RFMセグメンテーション、ダッシュボード構築。",
     "proj.project-1.impact": "フィルター可能な月次トレンドとRFM顧客分類を可視化。[TBD: 処理件数]",
 
-    "stack.heading": "スキルと技術スタック",
+    "stack.heading": "技術ツールキット",
     "stack.subtitle": "実務やプロジェクトで使用している言語・フレームワーク・ML・インフラ技術です。",
     "stack.filterAll": "すべて",
     "stack.filterWeb": "Web・バックエンド",
@@ -659,7 +671,7 @@ export const TRANSLATIONS: Record<LangCode, TranslationDict> = {
     "stack.collaboration.title": "ワークスタイル",
     "stack.collaboration.summary": "エンジニア・非エンジニア双方との円滑な協働力。",
 
-    "credentials.heading": "資格・認定・実績",
+    "credentials.heading": "認定資格と実績",
     "credentials.subtitle": "技術トレーニングの修了証明およびこれまでの主な活動です。",
     "credentials.preview": "証明書を表示",
     "credentials.verify": "認証リンクを開く",
@@ -679,7 +691,7 @@ export const TRANSLATIONS: Record<LangCode, TranslationDict> = {
     "ach.0": "Informatics Esport Championship 登壇スピーカー",
     "ach.1": "オープンソースプロジェクトへのコントリビュート",
 
-    "contact.heading": "お仕事・ご相談はこちら",
+    "contact.heading": "次のプロジェクトを相談する",
     "contact.subtitle": "フォームから概要をお送りいただくか、メール・WhatsAppより直接ご連絡ください。",
     "contact.nameLabel": "お名前",
     "contact.namePlaceholder": "氏名または会社名",
@@ -730,10 +742,10 @@ export const TRANSLATIONS: Record<LangCode, TranslationDict> = {
     "meta.description":
       "Fairuz Alda Perkasa 的个人作品集：专注于端到端构建 Web 应用、内部系统以及数据分析与机器学习工具。",
     "skip.content": "跳转到主要内容",
-    "nav.about": "关于",
-    "nav.projects": "项目",
-    "nav.stack": "技术栈",
-    "nav.credentials": "证书",
+    "nav.about": "履历",
+    "nav.projects": "作品",
+    "nav.stack": "工具箱",
+    "nav.credentials": "认证",
     "nav.contact": "联系",
     "nav.cta": "联系我",
     "nav.menuOpen": "切换导航菜单",
@@ -748,6 +760,10 @@ export const TRANSLATIONS: Record<LangCode, TranslationDict> = {
     "hero.ctaSecondary": "下载简历",
     "hero.stripLabel": "近期精选项目",
     "hero.cardHint": "查看案例详情",
+    "hero.proof4": "Web · API · 数据/ML · CI/CD",
+    "hero.proof3": "机器学习学员",
+    "hero.proof2": "前 IT 网站开发实习生",
+    "hero.proof1": "信息学学士 · UAD",
     "pose.wave": "问候",
     "pose.think": "思考",
     "pose.code": "编码",
@@ -765,7 +781,7 @@ export const TRANSLATIONS: Record<LangCode, TranslationDict> = {
     "react.cheer": "太棒了！随时准备加入团队协作",
     "react.rocket": "准备发射上线！",
 
-    "think.heading": "我的思考与构建方式",
+    "think.heading": "从需求到上线",
     "think.quoteLabel": "开发原则 — 试试抓住会躲开的贴纸",
     "think.q1": "优秀的软件",
     "think.q2": "绝不会",
@@ -785,12 +801,12 @@ export const TRANSLATIONS: Record<LangCode, TranslationDict> = {
     "think.releasePrompt": "松开即可重新组装！",
 
     "bar.hero": "首页",
-    "bar.think": "流程",
+    "bar.think": "工作流",
     "bar.play": "播放",
     "bar.pause": "暂停",
     "bar.wireframe": "蓝图",
 
-    "about.heading": "关于与经历",
+    "about.heading": "背景与履历",
     "about.lead":
       "我是 Fairuz Alda Perkasa，毕业于 Universitas Ahmad Dahlan 信息学专业（GPA 3.94/4.00），擅长从架构设计、前端界面、后端与数据库到 Docker CI/CD 部署的完整交付。",
     "about.body":
@@ -824,7 +840,7 @@ export const TRANSLATIONS: Record<LangCode, TranslationDict> = {
     "exp.experience-3.a0": "跨 4 个学期辅导人工智能、计算机图形学及编程基础实验课程。",
     "exp.experience-3.a1": "协助学生拆解算法难点、调试代码并批改实验作业。",
 
-    "projects.heading": "精选项目案例",
+    "projects.heading": "已上线项目与分析",
     "projects.subtitle": "五个真实项目，按问题背景、技术方案与最终成果清晰呈现。",
     "projects.openCase": "查看详情",
     "projects.problemLabel": "问题",
@@ -864,7 +880,7 @@ export const TRANSLATIONS: Record<LangCode, TranslationDict> = {
     "proj.project-1.role": "Data Analyst — 探索性数据分析、RFM 客户分层与可视化面板构建。",
     "proj.project-1.impact": "提供可筛选的月度销售趋势与 RFM 核心客群画像，辅助业务复盘。[TBD: 数据量]",
 
-    "stack.heading": "能力与技术栈",
+    "stack.heading": "工程技术栈",
     "stack.subtitle": "我在实际开发中使用到的编程语言、框架、数据库、机器学习与工程工具。",
     "stack.filterAll": "全部",
     "stack.filterWeb": "Web 与后端",
@@ -889,7 +905,7 @@ export const TRANSLATIONS: Record<LangCode, TranslationDict> = {
     "stack.collaboration.title": "工作方式与协作",
     "stack.collaboration.summary": "与技术及非技术团队高效沟通协作的能力。",
 
-    "credentials.heading": "证书与成就",
+    "credentials.heading": "认证与荣誉",
     "credentials.subtitle": "正式培训、技术认证以及技术社区贡献。",
     "credentials.preview": "预览证书",
     "credentials.verify": "验证证书",
@@ -909,7 +925,7 @@ export const TRANSLATIONS: Record<LangCode, TranslationDict> = {
     "ach.0": "Informatics Esport Championship 演讲嘉宾",
     "ach.1": "参与开源项目贡献",
 
-    "contact.heading": "有项目合作或职位机会？",
+    "contact.heading": "聊聊您的下一个项目",
     "contact.subtitle": "欢迎填写下方表单简要说明需求，或直接通过邮箱与 WhatsApp 联系我。",
     "contact.nameLabel": "您的姓名",
     "contact.namePlaceholder": "姓名或公司名称",
@@ -960,11 +976,11 @@ export const TRANSLATIONS: Record<LangCode, TranslationDict> = {
     "meta.description":
       "Portafolio de Fairuz Alda Perkasa, Developer enfocado en aplicaciones web, sistemas internos y analítica con machine learning de principio a fin.",
     "skip.content": "Ir al contenido principal",
-    "nav.about": "Sobre mí",
-    "nav.projects": "Proyectos",
-    "nav.stack": "Tecnologías",
+    "nav.about": "Perfil",
+    "nav.projects": "Obras",
+    "nav.stack": "Herramientas",
     "nav.credentials": "Certificados",
-    "nav.contact": "Contacto",
+    "nav.contact": "Hablar",
     "nav.cta": "Hablemos",
     "nav.menuOpen": "Abrir menú de navegación",
     "nav.themeToggle": "Cambiar tema claro u oscuro",
@@ -979,6 +995,10 @@ export const TRANSLATIONS: Record<LangCode, TranslationDict> = {
     "hero.ctaSecondary": "Descargar CV",
     "hero.stripLabel": "Proyectos recientes destacados",
     "hero.cardHint": "Abrir caso de estudio",
+    "hero.proof4": "Web · API · Data/ML · CI/CD",
+    "hero.proof3": "Cohorte Machine Learning",
+    "hero.proof2": "Ex-Intern Desarrollador Web",
+    "hero.proof1": "Ing. Informática · UAD",
     "pose.wave": "Saludar",
     "pose.think": "Analizar",
     "pose.code": "Programar",
@@ -996,7 +1016,7 @@ export const TRANSLATIONS: Record<LangCode, TranslationDict> = {
     "react.cheer": "¡Genial! Listo para colaborar contigo",
     "react.rocket": "¡Listo para desplegar a producción!",
 
-    "think.heading": "Cómo Pienso y Construyo",
+    "think.heading": "De la Idea a Producción",
     "think.quoteLabel": "Principio de trabajo — intenta atrapar el sticker",
     "think.q1": "EL BUEN SOFTWARE",
     "think.q2": "NUNCA",
@@ -1021,7 +1041,7 @@ export const TRANSLATIONS: Record<LangCode, TranslationDict> = {
     "bar.pause": "Pausa",
     "bar.wireframe": "Plano",
 
-    "about.heading": "Sobre mí y trayectoria",
+    "about.heading": "Trayectoria y Perfil",
     "about.lead":
       "Soy Fairuz Alda Perkasa, graduado en Informática por la Universitas Ahmad Dahlan (promedio 3.94/4.00). Construyo software de extremo a extremo: arquitectura, interfaz, backend, bases de datos y despliegue con Docker y CI/CD.",
     "about.body":
@@ -1055,7 +1075,7 @@ export const TRANSLATIONS: Record<LangCode, TranslationDict> = {
     "exp.experience-3.a0": "Guié prácticas de IA, Gráficos por Computadora y fundamentos de programación durante 4 semestres.",
     "exp.experience-3.a1": "Ayudé a estudiantes a comprender algoritmos, depurar código y evaluar entregas.",
 
-    "projects.heading": "Casos de estudio",
+    "projects.heading": "Sistemas y Analítica",
     "projects.subtitle": "Cinco proyectos reales resumidos en problema, enfoque técnico y resultado.",
     "projects.openCase": "Ver detalle",
     "projects.problemLabel": "Problema",
@@ -1095,7 +1115,7 @@ export const TRANSLATIONS: Record<LangCode, TranslationDict> = {
     "proj.project-1.role": "Data Analyst — Análisis exploratorio, segmentación RFM y diseño del dashboard.",
     "proj.project-1.impact": "Generó vistas filtrables de tendencias mensuales y segmentos RFM clave. [TBD: registros]",
 
-    "stack.heading": "Capacidades y stack técnico",
+    "stack.heading": "Caja de Herramientas",
     "stack.subtitle": "Lenguajes, frameworks, bases de datos, machine learning y herramientas que utilizo en proyectos reales.",
     "stack.filterAll": "Todo",
     "stack.filterWeb": "Web y Backend",
@@ -1120,7 +1140,7 @@ export const TRANSLATIONS: Record<LangCode, TranslationDict> = {
     "stack.collaboration.title": "Forma de Trabajo",
     "stack.collaboration.summary": "Colaboración clara con equipos técnicos y de negocio.",
 
-    "credentials.heading": "Certificados y logros",
+    "credentials.heading": "Certificaciones y Logros",
     "credentials.subtitle": "Formación oficial, certificaciones técnicas y contribuciones.",
     "credentials.preview": "Ver certificado",
     "credentials.verify": "Verificar credencial",
@@ -1140,7 +1160,7 @@ export const TRANSLATIONS: Record<LangCode, TranslationDict> = {
     "ach.0": "Ponente en Informatics Esport Championship",
     "ach.1": "Contribuidor en proyecto de código abierto",
 
-    "contact.heading": "¿Tienes un proyecto o vacante?",
+    "contact.heading": "Hablemos de tu Próximo Proyecto",
     "contact.subtitle": "Envía un mensaje breve con el formulario o contáctame directamente por correo o WhatsApp.",
     "contact.nameLabel": "Tu nombre",
     "contact.namePlaceholder": "Nombre completo o empresa",
@@ -1191,10 +1211,10 @@ export const TRANSLATIONS: Record<LangCode, TranslationDict> = {
     "meta.description":
       "Portfolio von Fairuz Alda Perkasa, Developer für Webanwendungen, interne Systeme und Daten-/ML-Werkzeuge von der Konzeption bis zum Produktivbetrieb.",
     "skip.content": "Zum Hauptinhalt springen",
-    "nav.about": "Über mich",
+    "nav.about": "Profil",
     "nav.projects": "Projekte",
-    "nav.stack": "Tech Stack",
-    "nav.credentials": "Zertifikate",
+    "nav.stack": "Werkzeuge",
+    "nav.credentials": "Nachweise",
     "nav.contact": "Kontakt",
     "nav.cta": "Kontakt",
     "nav.menuOpen": "Navigationsmenü umschalten",
@@ -1210,6 +1230,10 @@ export const TRANSLATIONS: Record<LangCode, TranslationDict> = {
     "hero.ctaSecondary": "Lebenslauf (CV)",
     "hero.stripLabel": "Ausgewählte aktuelle Arbeiten",
     "hero.cardHint": "Fallstudie öffnen",
+    "hero.proof4": "Web · API · Data/ML · CI/CD",
+    "hero.proof3": "Machine Learning Kohorte",
+    "hero.proof2": "Ex-IT Web-Entwickler Praktikant",
+    "hero.proof1": "B.Sc. Informatik · UAD",
     "pose.wave": "Hallo",
     "pose.think": "Analyse",
     "pose.code": "Coding",
@@ -1227,7 +1251,7 @@ export const TRANSLATIONS: Record<LangCode, TranslationDict> = {
     "react.cheer": "Super! Bereit für Zusammenarbeit",
     "react.rocket": "Bereit für den Produktionsstart!",
 
-    "think.heading": "Wie ich denke & entwickle",
+    "think.heading": "Vom Entwurf zum Release",
     "think.quoteLabel": "Arbeitsprinzip — versuche den Sticker zu fangen",
     "think.q1": "GUTE SOFTWARE",
     "think.q2": "IGNORIERT",
@@ -1247,12 +1271,12 @@ export const TRANSLATIONS: Record<LangCode, TranslationDict> = {
     "think.releasePrompt": "Loslassen zum Wiederzusammensetzen!",
 
     "bar.hero": "Start",
-    "bar.think": "Prozess",
+    "bar.think": "Ablauf",
     "bar.play": "Play",
     "bar.pause": "Pause",
     "bar.wireframe": "Blaupause",
 
-    "about.heading": "Über mich & Werdegang",
+    "about.heading": "Profil & Werdegang",
     "about.lead":
       "Ich bin Fairuz Alda Perkasa, Informatik-Absolvent der Universitas Ahmad Dahlan (GPA 3.94/4.00) und entwickle Software ganzheitlich: Architektur, UI, Backend, Datenbank und Docker-CI/CD.",
     "about.body":
@@ -1286,7 +1310,7 @@ export const TRANSLATIONS: Record<LangCode, TranslationDict> = {
     "exp.experience-3.a0": "Leitete Laborübungen in KI, Computergrafik und Programmiergrundlagen über 4 Semester.",
     "exp.experience-3.a1": "Unterstützte Studierende bei Algorithmen, Debugging und Aufgabenbewertung.",
 
-    "projects.heading": "Ausgewählte Fallstudien",
+    "projects.heading": "Umgesetzte Systeme & Analytik",
     "projects.subtitle": "Fünf reale Projekte — gegliedert nach Problemstellung, technischem Ansatz und Ergebnis.",
     "projects.openCase": "Details lesen",
     "projects.problemLabel": "Problem",
@@ -1326,7 +1350,7 @@ export const TRANSLATIONS: Record<LangCode, TranslationDict> = {
     "proj.project-1.role": "Data Analyst — Explorative Datenanalyse, RFM-Segmentierung und Dashboard-Umsetzung.",
     "proj.project-1.impact": "Lieferte filterbare Umsatztrends und RFM-Kundensegmente für fundierte Geschäftsanalysen. [TBD: Datenvolumen]",
 
-    "stack.heading": "Fähigkeiten & Tech Stack",
+    "stack.heading": "Technik-Werkzeugkasten",
     "stack.subtitle": "Programmiersprachen, Frameworks, Datenbanken, Machine Learning und Werkzeuge aus realen Projekten.",
     "stack.filterAll": "Alle",
     "stack.filterWeb": "Web & Backend",
@@ -1371,7 +1395,7 @@ export const TRANSLATIONS: Record<LangCode, TranslationDict> = {
     "ach.0": "Sprecher bei der Informatics Esport Championship",
     "ach.1": "Beitrag zu einem Open-Source-Projekt",
 
-    "contact.heading": "Projekt oder Position zu besprechen?",
+    "contact.heading": "Sprechen wir über Ihr Projekt",
     "contact.subtitle": "Senden Sie eine kurze Nachricht über das Formular oder schreiben Sie mir direkt per E-Mail oder WhatsApp.",
     "contact.nameLabel": "Ihr Name",
     "contact.namePlaceholder": "Vollständiger Name oder Unternehmen",

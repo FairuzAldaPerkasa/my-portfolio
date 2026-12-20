@@ -464,38 +464,6 @@ dialog.studio-dialog::backdrop {
 }
 
 /* ============================================================
-   GTA VI / Motorsport Kinetic Marquee
-   ============================================================ */
-.gta-marquee {
-  overflow: hidden;
-  border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
-  background-color: var(--bg-elevated);
-}
-
-.gta-marquee-track {
-  display: flex;
-  width: max-content;
-  gap: 2.5rem;
-  padding: 0.95rem 0;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .gta-marquee-track {
-    animation: gtaMarquee 26s linear infinite;
-  }
-
-  .gta-marquee:hover .gta-marquee-track {
-    animation-play-state: paused;
-  }
-
-  @keyframes gtaMarquee {
-    from { transform: translateX(0); }
-    to { transform: translateX(-50%); }
-  }
-}
-
-/* ============================================================
    8-POSE ILLUSTRATED CHIBI SPRITE + WIREFRAME BLUEPRINT MODE
    ============================================================ */
 .chibi-sprite-stage {
